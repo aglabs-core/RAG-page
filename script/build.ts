@@ -41,8 +41,8 @@ async function buildAll() {
   console.log("building client...");
   await viteBuild();
 
-  console.log("rendering home shell...");
-  await buildHomeShell();
+  console.log("rendering home and privacy pages...");
+  await buildStaticPages();
 
   // Copy optimized images (if present) into the final dist public folder so
   // runtime can reference /attached_assets/generated_images/optimized/*.avif
@@ -89,10 +89,8 @@ async function buildAll() {
   });
 }
 
-// Gera dist/public/home.html: o index.html com o cabeçalho e o hero já dentro
-// do #root. O servidor entrega este arquivo em "/", e as demais rotas seguem
-// com o index.html vazio para não piscar o hero antes de outra página.
-async function buildHomeShell() {
+// Gera o topo da home e a política completa sem depender do Chromium.
+async function buildStaticPages() {
   const ssrDir = join(process.cwd(), "dist", "ssr");
   const result = await viteBuild({
     logLevel: "warn",
@@ -114,7 +112,7 @@ async function buildHomeShell() {
     .find((c) => c.type === "chunk" && c.isEntry);
   if (!entry) throw new Error("build do home shell sem arquivo de entrada");
 
-  const { renderHomeShell } = await import(
+  const { renderHomeShell, renderPrivacyShell } = await import(
     pathToFileURL(join(ssrDir, entry.fileName)).href
   );
   const shell: string = renderHomeShell();
@@ -133,6 +131,18 @@ async function buildHomeShell() {
     index.replace(root, () => `<div id="root" data-home-shell="1">${shell}</div>`),
     "utf-8",
   );
+
+  const privacy = renderPrivacyShell();
+  const privacyDir = join(publicDir, "privacy");
+  const privacyHtml = index
+    .replace(/<title>[^<]*<\/title>/, "")
+    .replace(/<meta (?:name|property)="(?:description|robots|og:url|og:title|og:description|twitter:title|twitter:description)"[^>]*>/g, "")
+    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, "")
+    .replace("</head>", () => `${privacy.head}</head>`)
+    .replace(root, () => `<div id="root">${privacy.content}</div>`);
+  await mkdir(privacyDir, { recursive: true });
+  await writeFile(join(privacyDir, "index.html"), privacyHtml, "utf-8");
   await rm(ssrDir, { recursive: true, force: true });
 }
 

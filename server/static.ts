@@ -36,7 +36,7 @@ export function serveStatic(app: Express) {
   // Serve static assets but do not automatically serve index.html for every
   // request — we only want to return index.html for non-API GET requests so
   // API routes are not interfered with.
-  app.use(express.static(distPath, { index: false }));
+  app.use(express.static(distPath, { index: false, redirect: false }));
 
   const shellIndex = path.resolve(distPath, "index.html");
   // Home com o cabeçalho e o hero já no HTML (gerada no build por
