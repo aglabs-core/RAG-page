@@ -11,7 +11,7 @@ import type { AddressInfo } from "net";
 // ClaudeBot, PerplexityBot, ...) receive real content instead of an empty
 // SPA shell. The live JS bundle is preserved, so users still get the full
 // interactive app (createRoot simply re-renders over the snapshot).
-const ROUTES = ["/", "/app", "/terms", "/privacy"];
+const ROUTES = ["/", "/app", "/terms"];
 
 // Scroll the whole page so framer-motion `whileInView` sections reveal
 // (opacity -> 1) and lazy-loaded chunks mount before we capture the HTML.
