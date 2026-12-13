@@ -4,18 +4,25 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useSeo } from "@/hooks/use-seo";
 
-export default function Privacy() {
-  useSeo({
-    title: "Política de Privacidade | AG LABS",
-    description:
-      "Política de Privacidade da AG LABS — como coletamos, usamos e protegemos os dados dos clientes em nossos serviços de IA e automação.",
-    path: "/privacy",
-    noindex: true,
-  });
+export const privacySeo = {
+  title: "Política de Privacidade | AG LABS",
+  description:
+    "Saiba como a AG LABS trata dados pessoais em seus serviços de IA e automação, incluindo atendimento pelo WhatsApp, e como exercer seus direitos.",
+  path: "/privacy",
+  noindex: true,
+};
 
-  // Scroll ao topo quando a página carregar
+export default function Privacy() {
+  return <PrivacyPage />;
+}
+
+export function PrivacyPage({ animateOnEntry = true }: { animateOnEntry?: boolean }) {
+  useSeo(privacySeo);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -24,14 +31,14 @@ export default function Privacy() {
       <main className="pt-32 pb-20 px-4 md:px-6">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={animateOnEntry ? { opacity: 0, y: 20 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">
               Política de <span className="text-gradient">Privacidade</span>
             </h1>
-            <p className="text-white/50 mb-12">Última atualização: Janeiro de 2026</p>
+            <p className="text-white/50 mb-12">Última atualização: 4 de dezembro de 2026</p>
             
             <div className="prose prose-invert prose-lg max-w-none">
               <section className="mb-12">
@@ -143,6 +150,42 @@ export default function Privacy() {
                 <p className="text-white/70 leading-relaxed">
                   Para exercer seus direitos ou esclarecer dúvidas sobre esta Política de Privacidade, 
                   entre em contato conosco através do WhatsApp ou email disponibilizados em nosso site.
+                </p>
+              </section>
+
+              <section id="atendimento-whatsapp" className="mb-12 scroll-mt-32 space-y-4 text-white/70 leading-relaxed">
+                <h2 className="text-2xl font-bold text-white">11. Atendimento automatizado pelo WhatsApp</h2>
+                <p>
+                  A AG Labs Intelligence LTDA (AG LABS) presta um serviço privado de atendimento com inteligência artificial
+                  a empresas contratantes. A empresa com a qual você conversa é a controladora dos dados do atendimento.
+                  A AG LABS atua como operadora, tratando os dados conforme as instruções da empresa para prestar o serviço.
+                </p>
+
+                <h3 className="text-xl font-semibold text-white">Dados e finalidades</h3>
+                <p>
+                  O atendimento pode receber seu número de WhatsApp, nome de perfil, mensagens, mídias que você envia e
+                  registros como horários e status de entrega. A conversa pode incluir dados que você informa para um pedido,
+                  como nome do destinatário e endereço de entrega. Esses dados são usados para responder dúvidas, dar andamento
+                  a solicitações e pedidos, manter o contexto da conversa e encaminhar o atendimento à equipe da empresa quando necessário.
+                </p>
+
+                <h3 className="text-xl font-semibold text-white">Como funciona o tratamento</h3>
+                <p>
+                  A plataforma WhatsApp Business da Meta transporta as mensagens. O assistente usa o Hermes Agent, hospedado
+                  em infraestrutura privada administrada pela AG LABS. Conforme a configuração contratada, serviços de apoio,
+                  como provedores de modelos de IA, podem processar os dados necessários para gerar respostas ou executar
+                  operações do atendimento. O histórico pode ser mantido para continuar o atendimento e cumprir obrigações legais
+                  ou contratuais, conforme a finalidade e as regras aplicáveis à empresa contratante.
+                </p>
+
+                <h3 id="exclusao-de-dados" className="scroll-mt-32 text-xl font-semibold text-white">Seus direitos e pedidos de exclusão</h3>
+                <p>
+                  Você pode pedir acesso, correção ou exclusão dos dados, quando aplicável, pelo canal de atendimento da empresa
+                  com a qual conversou. Também pode pedir apoio à AG LABS pelo{" "}
+                  <a className="text-purple-300 underline underline-offset-4" href="https://wa.me/5564993259857">
+                    WhatsApp da AG LABS
+                  </a>.
+                  Identifique a empresa e o número usado na conversa para ajudar a localizar o atendimento.
                 </p>
               </section>
             </div>
