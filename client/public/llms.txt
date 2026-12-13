@@ -11,7 +11,7 @@ A AG LABS ajuda empresas a tirar trabalho repetitivo da equipe com agentes de in
 ## Soluções
 
 - **Agentes de IA**: funcionários digitais 24/7 que entendem documentos, respondem clientes e automatizam processos. Integração com WhatsApp e aprendizado com a base do cliente.
-- **Atendente IA para WhatsApp**: responde, agenda e vende pelo WhatsApp 24/7, captura leads (nome, telefone, interesse), registra o contato no CRM, faz follow-up automático e passa para a equipe quando não sabe a resposta.
+- **Atendente IA para WhatsApp**: Responde pelo WhatsApp 24 horas por dia nos canais contratados, com base nas informações aprovadas do negócio, registra contatos e encaminha casos para a equipe. Agendamento e follow-up não fazem parte do Start. No Pro e no Corporate, dependem do escopo validado. A integração com CRM externo é avaliada separadamente.
 - **Websites de alta conversão**: landing pages e sites otimizados para SEO e performance.
 - **Automações**: fluxos com n8n e Make que conectam ferramentas e tiram tarefas repetitivas da equipe.
 - **Sistemas & Apps**: plataformas escaláveis (React/Node) e aplicativos mobile (iOS/Android).

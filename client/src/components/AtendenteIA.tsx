@@ -28,7 +28,7 @@ const benefits = [
   {
     icon: CalendarCheck,
     title: "Agendamento automático",
-    description: "O atendente marca horários, envia lembretes e organiza sua agenda sem precisar de você.",
+    description: "No Pro, o atendente pode marcar horários em uma agenda compatível após o diagnóstico. No Corporate, o agendamento é definido na proposta.",
   },
   {
     icon: UserCheck,
@@ -38,7 +38,7 @@ const benefits = [
   {
     icon: Send,
     title: "Follow-up inteligente",
-    description: "Retoma a conversa com leads que pararam de responder, sem depender de alguém lembrar.",
+    description: "No Pro e no Corporate, disponível conforme as regras e os limites validados. Não incluído no Start.",
   },
 ];
 
@@ -147,13 +147,11 @@ function AtendenteIA() {
                     </div>
                   </div>
 
-                  {/* AI confirmation */}
+                  {/* AI requests booking details */}
                   <div className="flex justify-start">
                     <div className="bg-[#1f2c34] rounded-lg rounded-tl-sm px-3 py-2 max-w-[85%]">
                       <p className="text-sm text-white/80">
-                        Perfeito! ✅ Agendado para amanhã às <span className="text-green-400 font-medium">14:00</span>.
-                        <br /><br />
-                        Me passa seu nome completo para confirmar?
+                        Certo, vou tentar reservar amanhã às <span className="text-green-400 font-medium">14:00</span>. Qual é o seu nome completo?
                       </p>
                       <p className="text-[10px] text-white/40 text-right mt-1">14:33</p>
                     </div>
