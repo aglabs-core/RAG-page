@@ -1,3 +1,5 @@
+import { WHATSAPP_CONTACT } from "@/lib/contact";
+import { requestChatReply } from "@/lib/chat-reply";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Bot, User, Loader2, Sparkles } from "lucide-react";
@@ -7,6 +9,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
+  offerContact?: boolean;
 }
 
 interface ChatbotProps {
@@ -27,6 +30,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const sending = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
 
@@ -122,7 +126,8 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   }, [isOpen]);
 
   const sendMessage = async () => {
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || sending.current) return;
+    sending.current = true;
 
     const userMessage: Message = {
       id: `user_${Date.now()}`,
@@ -136,8 +141,9 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
     setIsLoading(true);
 
     try {
-      const response = await fetch("https://webhook.aglabs.api.br/webhook/siteaglabs", {
+      const content = await requestChatReply(signal => fetch("https://webhook.aglabs.api.br/webhook/siteaglabs", {
         method: "POST",
+        signal,
         headers: {
           "Content-Type": "application/json",
         },
@@ -146,77 +152,28 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
           sessionId: sessionId,
           timestamp: new Date().toISOString(),
         }),
-      });
+      }));
 
-      if (!response.ok) {
-        throw new Error(`Erro na resposta do servidor: ${response.status}`);
-      }
-
-      // Tenta ler a resposta como texto primeiro
-      const responseText = await response.text();
-      
-      let content = "";
-      
-      try {
-        // Tenta parsear como JSON
-        const data = JSON.parse(responseText);
-        
-        // Tenta extrair a mensagem de diferentes formatos possíveis
-        if (typeof data === "string") {
-          content = data;
-        } else if (data.response) {
-          content = data.response;
-        } else if (data.message) {
-          content = data.message;
-        } else if (data.output) {
-          content = data.output;
-        } else if (data.text) {
-          content = data.text;
-        } else if (data.content) {
-          content = data.content;
-        } else if (data.reply) {
-          content = data.reply;
-        } else if (data.answer) {
-          content = data.answer;
-        } else if (Array.isArray(data) && data.length > 0) {
-          // Se for um array, pega o primeiro elemento
-          const firstItem = data[0];
-          content = typeof firstItem === "string" 
-            ? firstItem 
-            : firstItem.response || firstItem.message || firstItem.output || firstItem.text || JSON.stringify(firstItem);
-        } else {
-          // Se nada funcionar, stringify o objeto
-          content = JSON.stringify(data);
-        }
-      } catch {
-        // Se não for JSON válido, usa o texto diretamente
-        content = responseText;
-      }
-      
-      if (!content || content.trim() === "" || content === "{}" || content === "[]") {
-        content = "Recebi sua mensagem! Como posso ajudar?";
-      }
-      
       const assistantMessage: Message = {
         id: `assistant_${Date.now()}`,
         role: "assistant",
-        content: content,
+        content,
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
-    } catch (error) {
-      console.error("Erro ao enviar mensagem:", error);
-      
+    } catch {
       const errorMessage: Message = {
         id: `error_${Date.now()}`,
         role: "assistant",
-        content: "Desculpe, ocorreu um erro ao processar sua mensagem. Por favor, tente novamente ou entre em contato via WhatsApp.",
+        content: "Não consegui confirmar a resposta. Se preferir, fale com a equipe pelo WhatsApp. O texto desta conversa fica fora do link.",
+        offerContact: true,
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
+      sending.current = false;
       setIsLoading(false);
     }
   };
@@ -305,7 +262,13 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                         : "bg-purple-500/20 border border-purple-500/30 text-white"
                     }`}
                   >
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                    <p role={message.offerContact ? "status" : undefined} className="text-sm leading-relaxed whitespace-pre-wrap break-words">{message.content}</p>
+                    {message.offerContact && (
+                      <a href={WHATSAPP_CONTACT} target="_blank" rel="noopener noreferrer"
+                        className="mt-2 inline-block rounded-md bg-white px-3 py-2 text-sm font-semibold text-black underline focus-visible:outline-2 focus-visible:outline-offset-2">
+                        Abrir WhatsApp da AG LABS
+                      </a>
+                    )}
                     <span className="text-[10px] text-white/30 mt-1 block">
                       {message.timestamp.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
                     </span>
