@@ -1,3 +1,4 @@
+import { WHATSAPP_CONTACT } from "@/lib/contact";
 import { memo } from "react";
 import { Link } from "wouter";
 import { Instagram, Linkedin } from "lucide-react";
@@ -43,7 +44,7 @@ function Footer() {
               <Instagram className="w-5 h-5" aria-hidden="true" />
             </a>
             <a 
-              href="https://wa.me/5564993259857" 
+              href={WHATSAPP_CONTACT}
               target="_blank" 
               rel="noopener noreferrer"
               className="text-white/50 hover:text-green-400 transition-colors"
