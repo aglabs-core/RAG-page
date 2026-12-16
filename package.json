@@ -15,7 +15,8 @@
     "check": "tsc",
     "db:push": "drizzle-kit push",
     "test:chat": "node --import tsx --test client/src/lib/chat-reply.test.ts",
-    "verify": "npm run check && npm run test:chat && npm run build",
+    "test:static": "node --import tsx --test server/static.test.ts",
+    "verify": "npm run check && npm run test:chat && npm run test:static && npm run build",
     "audit:gate": "node audit-gate.mjs"
   },
   "dependencies": {
