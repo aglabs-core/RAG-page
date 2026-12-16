@@ -14,11 +14,11 @@ import path from "path";
 // do App na bio ficou apontando para /app deste host sem ninguém notar.
 const CLIENT_ROUTES = new Set(["/", "/app", "/aglabs", "/terms", "/privacy"]);
 
-export function serveStatic(app: Express) {
+export function serveStatic(app: Express, publicRoot?: string) {
   // Try a few candidate locations for the built client files. Depending on
   // how the project is built and deployed, __dirname may differ from
   // process.cwd(), so check both.
-  const candidates = [
+  const candidates = publicRoot ? [path.resolve(publicRoot)] : [
     path.resolve(__dirname, "public"),
     path.resolve(process.cwd(), "dist", "public"),
     path.resolve(process.cwd(), "public"),
@@ -34,7 +34,7 @@ export function serveStatic(app: Express) {
   console.log(`serving static files from ${distPath}`);
 
   // Serve static assets but do not automatically serve index.html for every
-  // request — we only want to return index.html for non-API GET requests so
+  // request — we only want to handle non-API GET and HEAD requests so
   // API routes are not interfered with.
   app.use(express.static(distPath, { index: false, redirect: false }));
 
@@ -45,7 +45,8 @@ export function serveStatic(app: Express) {
   const hasHomeShell = fs.existsSync(homeShell);
 
   app.get("*", (req, res, next) => {
-    if (req.method !== "GET") return next();
+    // O Express encaminha HEAD à rota GET e sendFile omite o corpo.
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
     if (req.path.startsWith("/api") || req.path.startsWith("/api-docs")) return next();
 
     // Prefer a route-specific prerendered snapshot (better SEO/GEO) when one
