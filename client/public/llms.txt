@@ -19,11 +19,12 @@
 
 ## Planos
 
-- **Start**: R$ 147 por mês, sem taxa de implantação separada. Responde 24 horas, tira as dúvidas frequentes e registra nome e contato.
-- **Pro**: R$ 297 por mês, com implantação de R$ 197. Tudo do Start, respostas pela documentação do negócio, follow-up com regras, limites e critérios de parada, e relatório mensal de atendimentos e leads.
-- **Corporate**: a partir de R$ 597 por mês, com implantação a partir de R$ 397. Agente com a personalidade da marca, integrações conforme o escopo (agenda, CRM, APIs e MCPs), canais adicionais avaliados e ações críticas com aprovação humana.
+- **Pro**: R$ 297 por mês, com implantação de R$ 197. Responde 24 horas pela documentação do negócio, registra nome e contato, faz follow-up com regras, limites e critérios de parada, e envia relatório mensal. Aceita o módulo de agenda por mais R$ 97 por mês, com implantação a partir de R$ 197.
+- **Corporate**: a partir de R$ 597 por mês, com implantação a partir de R$ 397. Agente com a personalidade da marca, até 2 módulos inclusos, integrações conforme o escopo (agenda em outro sistema, CRM, APIs e MCPs), canais adicionais avaliados e ações críticas com aprovação humana. O módulo de pagamentos é somado à parte: R$ 197 por mês, com implantação a partir de R$ 497.
 
-Agendamento e outras integrações são do Corporate. Escopo, prazo, cobrança e cancelamento são confirmados antes do pagamento.
+Quem prefere configurar sozinho pode usar o Tom CRM, com plano grátis e, com IA, R$ 149 por mês: https://tom.aglabs.ia.br/
+
+Escopo, prazo, cobrança e cancelamento são confirmados antes do pagamento.
 
 ## Custos à parte e prazo
 
