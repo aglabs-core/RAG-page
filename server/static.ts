@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
+import { GUIDE_PATHS } from "../client/src/components/guides/paths";
 
 // Caminhos que o cliente sabe renderizar (espelha as <Route> de
 // client/src/App.tsx). Qualquer outro caminho não existe — e precisa dizer
@@ -12,7 +13,7 @@ import path from "path";
 // URLs inexistentes como se fossem páginas e dilui o site em duplicatas; e
 // um link errado em produção nunca aparece como erro — foi assim que o link
 // do App na bio ficou apontando para /app deste host sem ninguém notar.
-const CLIENT_ROUTES = new Set(["/", "/app", "/aglabs", "/terms", "/privacy"]);
+const CLIENT_ROUTES = new Set<string>(["/", "/app", "/aglabs", "/terms", "/privacy", ...GUIDE_PATHS]);
 
 export function serveStatic(app: Express, publicRoot?: string) {
   // Try a few candidate locations for the built client files. Depending on

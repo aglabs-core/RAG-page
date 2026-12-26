@@ -1,8 +1,13 @@
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import { ChatbotProvider } from "@/components/ChatbotContext";
+import { guides } from "@/components/guides/content";
+import { guideStructuredData } from "@/components/guides/structured-data";
+import { SITE_URL } from "@/components/home/content";
 import { homeStructuredData } from "@/components/home/structured-data";
+import type { SeoConfig } from "@/hooks/use-seo";
 import App from "@/App";
+import Guide from "@/pages/Guide";
 import Home from "@/pages/Home";
 import { PrivacyPage, privacySeo } from "@/pages/Privacy";
 
@@ -20,6 +25,41 @@ export function renderHomeShell() {
   };
 }
 
+/** Tags do <head> que mudam de uma página para outra. */
+function seoHead({ title, description, path, noindex }: SeoConfig) {
+  const url = `${SITE_URL}${path}`;
+  return renderToStaticMarkup(
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta
+        name="robots"
+        content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+      />
+      <link rel="canonical" href={url} />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+    </>,
+  );
+}
+
+/** Páginas por segmento e de custos, prontas para o React hidratar. */
+export function renderGuideShells() {
+  return guides.map((guide) => ({
+    path: guide.path,
+    head: seoHead(guide),
+    content: renderToString(
+      <Router ssrPath={guide.path}>
+        <App guide={Guide} />
+      </Router>,
+    ),
+    structuredData: JSON.stringify(guideStructuredData(guide)).replace(/</g, "\\u003c"),
+  }));
+}
+
 export function renderPrivacyShell() {
   return {
     content: renderToStaticMarkup(
@@ -29,18 +69,6 @@ export function renderPrivacyShell() {
         </ChatbotProvider>
       </Router>,
     ),
-    head: renderToStaticMarkup(
-      <>
-        <title>{privacySeo.title}</title>
-        <meta name="description" content={privacySeo.description} />
-        <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href={`https://rag.aglabs.ia.br${privacySeo.path}`} />
-        <meta property="og:url" content={`https://rag.aglabs.ia.br${privacySeo.path}`} />
-        <meta property="og:title" content={privacySeo.title} />
-        <meta property="og:description" content={privacySeo.description} />
-        <meta name="twitter:title" content={privacySeo.title} />
-        <meta name="twitter:description" content={privacySeo.description} />
-      </>,
-    ),
+    head: seoHead({ ...privacySeo, noindex: true }),
   };
 }

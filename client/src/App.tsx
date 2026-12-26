@@ -6,9 +6,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ChatbotProvider } from "@/components/ChatbotContext";
+import { GUIDE_PATHS, type GuidePath } from "@/components/guides/paths";
 
 // Lazy load pages for code splitting
 const LazyHome = lazy(() => import("@/pages/Home"));
+const LazyGuide = lazy(() => import("@/pages/Guide"));
 const AppRedirect = lazy(() => import("@/pages/AppRedirect"));
 const Terms = lazy(() => import("@/pages/Terms"));
 const Privacy = lazy(() => import("@/pages/Privacy"));
@@ -27,13 +29,18 @@ PageLoader.displayName = "PageLoader";
 interface AppProps {
   /** Home já carregada: usada no HTML gerado no build e na hidratação dele. */
   home?: ComponentType;
+  /** O mesmo, para as páginas por segmento e de custos. */
+  guide?: ComponentType<{ path: GuidePath }>;
 }
 
-function Router({ home: Home = LazyHome }: AppProps) {
+function Router({ home: Home = LazyHome, guide: Guide = LazyGuide }: AppProps) {
   return (
     <Suspense fallback={<PageLoader />}>
       <Switch>
         <Route path="/"><Home /></Route>
+        {GUIDE_PATHS.map((path) => (
+          <Route key={path} path={path}><Guide path={path} /></Route>
+        ))}
         <Route path="/app" component={AppRedirect} />
         <Route path="/aglabs" component={AppRedirect} />
         <Route path="/terms" component={Terms} />
@@ -44,14 +51,14 @@ function Router({ home: Home = LazyHome }: AppProps) {
   );
 }
 
-function App({ home }: AppProps) {
+function App({ home, guide }: AppProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ChatbotProvider>
           <ErrorBoundary>
             <Toaster />
-            <Router home={home} />
+            <Router home={home} guide={guide} />
           </ErrorBoundary>
         </ChatbotProvider>
       </TooltipProvider>

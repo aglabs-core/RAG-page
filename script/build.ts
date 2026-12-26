@@ -112,7 +112,7 @@ async function buildStaticPages() {
     .find((c) => c.type === "chunk" && c.isEntry);
   if (!entry) throw new Error("build do home shell sem arquivo de entrada");
 
-  const { renderHomeShell, renderPrivacyShell } = await import(
+  const { renderHomeShell, renderGuideShells, renderPrivacyShell } = await import(
     pathToFileURL(join(ssrDir, entry.fileName)).href
   );
   const home: { content: string; structuredData: string } = renderHomeShell();
@@ -126,27 +126,46 @@ async function buildStaticPages() {
   if (!index.includes(root)) {
     throw new Error(`index.html sem ${root}`);
   }
-  await writeFile(
-    join(publicDir, "home.html"),
-    index
-      // Inter e Outfit são das páginas escuras; a home usa a Figtree local.
+  // Inter e Outfit são das páginas escuras; as claras usam a Figtree local.
+  const lightPage = (html: string, structuredData: string) =>
+    html
       .replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, "")
       .replace(/<noscript>[\s\S]*?<\/noscript>/, "")
       .replace("</head>", () =>
         '<link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-latin.woff2" crossorigin />' +
-        `<script type="application/ld+json">${home.structuredData}</script></head>`)
+        `<script type="application/ld+json">${structuredData}</script></head>`);
+  // Troca as tags da home pelas da própria página.
+  const withHead = (html: string, head: string) =>
+    html
+      .replace(/<title>[^<]*<\/title>/, "")
+      .replace(/<meta (?:name|property)="(?:description|robots|og:url|og:title|og:description|twitter:title|twitter:description)"[^>]*>/g, "")
+      .replace(/<link rel="canonical"[^>]*>/, "")
+      .replace("</head>", () => `${head}</head>`);
+
+  await writeFile(
+    join(publicDir, "home.html"),
+    lightPage(index, home.structuredData)
       .replace(root, () => `<div id="root" data-home-shell="1">${home.content}</div>`),
     "utf-8",
   );
 
+  const guides: { path: string; head: string; content: string; structuredData: string }[] = renderGuideShells();
+  for (const guide of guides) {
+    if (!guide.content.includes("<h1")) throw new Error(`${guide.path} gerada sem <h1`);
+    const guideDir = join(publicDir, guide.path);
+    await mkdir(guideDir, { recursive: true });
+    await writeFile(
+      join(guideDir, "index.html"),
+      lightPage(withHead(index, guide.head), guide.structuredData)
+        .replace(root, () => `<div id="root" data-guide-shell="1">${guide.content}</div>`),
+      "utf-8",
+    );
+  }
+
   const privacy = renderPrivacyShell();
   const privacyDir = join(publicDir, "privacy");
-  const privacyHtml = index
-    .replace(/<title>[^<]*<\/title>/, "")
-    .replace(/<meta (?:name|property)="(?:description|robots|og:url|og:title|og:description|twitter:title|twitter:description)"[^>]*>/g, "")
-    .replace(/<link rel="canonical"[^>]*>/, "")
+  const privacyHtml = withHead(index, privacy.head)
     .replace(/<noscript>[\s\S]*?<\/noscript>/, "")
-    .replace("</head>", () => `${privacy.head}</head>`)
     .replace(root, () => `<div id="root">${privacy.content}</div>`);
   await mkdir(privacyDir, { recursive: true });
   await writeFile(join(privacyDir, "index.html"), privacyHtml, "utf-8");
