@@ -26,12 +26,9 @@ test("HEAD usa o mesmo documento e status de GET sem enviar corpo", async (t) =>
   assert.ok(endereco && typeof endereco !== "string");
   const base = "http://127.0.0.1:" + endereco.port;
   for (const [rota, status, texto] of [
-    ["/", 200, "Início"],
-    ["/?origem=teste", 200, "Início"],
     ["/terms", 200, "Termos gerados"],
     ["/terms/", 200, "Termos gerados"],
     ["/privacy", 200, "Aplicativo"],
-    ["/atendente-de-ia-para-clinicas", 200, "Aplicativo"],
     ["/app.css", 200, "html{}"],
     ["/rota-inexistente", 404, "Aplicativo"],
     ["/api/nada", 404, "Fora do site"],
@@ -46,6 +43,24 @@ test("HEAD usa o mesmo documento e status de GET sem enviar corpo", async (t) =>
       assert.equal(await head.text(), "");
       for (const nome of ["content-type", "content-length", "etag", "cache-control"]) {
         assert.equal(head.headers.get(nome), get.headers.get(nome), nome);
+      }
+    });
+  }
+  const novo = "https://aglabs.ia.br/atendente-de-ia";
+  for (const [rota, destino] of [
+    ["/", novo],
+    ["/?utm_source=google", `${novo}?utm_source=google`],
+    ["/atendente-de-ia-para-clinicas", `${novo}/clinicas`],
+    ["/atendente-de-ia-para-clinicas/", `${novo}/clinicas`],
+    ["/atendente-de-ia-para-lojas", `${novo}/lojas`],
+    ["/atendente-de-ia-para-contabilidade", `${novo}/contabilidade`],
+    ["/quanto-custa-atendente-de-ia", `${novo}/quanto-custa`],
+  ]) {
+    await t.test(`${rota} redireciona`, async () => {
+      for (const method of ["GET", "HEAD"]) {
+        const resposta = await fetch(base + rota, { method, redirect: "manual" });
+        assert.equal(resposta.status, 301);
+        assert.equal(resposta.headers.get("location"), destino);
       }
     });
   }
