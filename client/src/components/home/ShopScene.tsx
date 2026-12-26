@@ -58,7 +58,7 @@ export function ShopScene({ time }: { time: "night" | "day" }) {
           {STARS.map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.7" fill="#F6EBD8" opacity=".7" />)}
         </g>
       ) : (
-        <circle cx="604" cy="432" r="64" fill="#FFD36B" />
+        <circle className="lp-scene-edge" cx="604" cy="432" r="64" fill="#FFD36B" />
       )}
       {SKYLINE.map(([x, y, width, tone]) => (
         <rect key={x} x={x} y={y} width={width} height={600 - y} fill={c[tone]} />
@@ -115,14 +115,16 @@ export function ShopScene({ time }: { time: "night" | "day" }) {
       <path d="M1172 580h50l-6 28h-38z" fill="#9A5B3C" />
 
       {/* Poste */}
-      <path d="M649 302h6v300h-6zM632 280h40l-7-14h-26z" fill="#061B17" />
-      {night && (
-        <>
-          <path d="M640 292L556 600H748L664 292z" fill="#F4D58A" opacity=".13" />
-          <ellipse cx="652" cy="602" rx="100" ry="9" fill="#F4D58A" opacity=".25" />
-        </>
-      )}
-      <circle cx="652" cy="290" r="11" fill={night ? "#FFE9AE" : "#FBF3DE"} />
+      <g className="lp-scene-edge">
+        <path d="M649 302h6v300h-6zM632 280h40l-7-14h-26z" fill="#061B17" />
+        {night && (
+          <>
+            <path d="M640 292L556 600H748L664 292z" fill="#F4D58A" opacity=".13" />
+            <ellipse cx="652" cy="602" rx="100" ry="9" fill="#F4D58A" opacity=".25" />
+          </>
+        )}
+        <circle cx="652" cy="290" r="11" fill={night ? "#FFE9AE" : "#FBF3DE"} />
+      </g>
 
       {/* O gato vigia à noite e dorme de dia */}
       {night ? (
