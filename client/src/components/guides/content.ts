@@ -91,7 +91,7 @@ const clinics: SegmentGuide = {
       {
         title: "O paciente precisa saber que fala com uma IA",
         text: "A Resolução CFM 2.454/2026 dá ao paciente o direito de ser informado sobre o uso de IA e proíbe o médico de delegar a ela a comunicação de diagnóstico. Dentistas, psicólogos e outros profissionais devem conferir a regra do próprio conselho.",
-        link: { label: "Ler a resolução", href: "https://www.legisweb.com.br/legislacao/?id=491437" },
+        link: { label: "Ler a resolução", href: "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2026/2454_2026.pdf" },
       },
       {
         title: "Dado de saúde é dado sensível",
@@ -280,9 +280,9 @@ const cost: CostGuide = {
   label: "Quanto custa",
   title: "Quanto custa um atendente de IA para WhatsApp | AG LABS",
   description:
-    "Mensalidade a partir de R$ 147, implantação, uso da IA e tarifa da Meta: veja cada custo de um atendente de IA para WhatsApp, com uma conta de exemplo.",
+    "Oferta especial de fim de ano: mensalidade a partir de R$ 147, implantação, uso da IA e tarifa da Meta, com uma conta de exemplo e valor confirmado em proposta.",
   h1: "Quanto custa um atendente de IA para WhatsApp",
-  lead: "Na AG LABS, a mensalidade começa em R$ 147. A conta completa tem mais duas partes, pagas direto aos fornecedores: o uso da inteligência artificial e, na API oficial, as mensagens da Meta.",
+  lead: "Na oferta especial de fim de ano da AG LABS, a mensalidade começa em R$ 147. A conta completa tem mais duas partes, pagas direto aos fornecedores: o uso da inteligência artificial e, na API oficial, as mensagens da Meta.",
   message: "Oi, Maia! Vi a página de custos e quero uma estimativa.",
   faq: [
     {
@@ -299,7 +299,7 @@ const cost: CostGuide = {
     },
     {
       question: "Quando a integração muda o preço?",
-      answer: "Agenda, pedidos, pagamentos, estoque e outros sistemas entram no Corporate, que parte de R$ 597 por mês, com implantação a partir de R$ 397. O valor final sai na proposta.",
+      answer: "Agenda, pedidos, pagamentos, estoque e outros sistemas entram no Corporate. Na oferta especial de fim de ano, parte de R$ 597 por mês, com implantação a partir de R$ 397. A equipe confirma a validade e o valor final na proposta; depois da oferta, os valores podem ser reajustados.",
     },
   ],
 };

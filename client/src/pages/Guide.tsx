@@ -121,12 +121,14 @@ function SegmentSections({ guide }: { guide: SegmentGuide }) {
         <div className="lp-wrap lp-section lp-columns lp-guide-plan">
           <div>
             <h2>Comece pelo {plan.name}</h2>
+            <p>Oferta especial de fim de ano</p>
             <p className="lp-price"><span>R$ </span>{plan.price}<span>/mês</span></p>
             <p>{plan.setupLabel}</p>
           </div>
           <div>
             <p>{guide.plan.why}</p>
             <p>{guide.plan.upgrade}</p>
+            <p>A equipe confirma a validade da oferta e o valor final na proposta. Depois dela, os valores podem ser reajustados.</p>
             <p>
               O uso da IA e, na API oficial, as mensagens da Meta são pagos à parte.{" "}
               <a href="/quanto-custa-atendente-de-ia">Veja a conta completa</a>.
@@ -172,7 +174,7 @@ function CostSections() {
       <section className="lp-wrap lp-section">
         <div className="lp-heading">
           <h2>Cada custo, quem recebe e quando aparece</h2>
-          <p>São estimativas de dezembro de 2026. A equipe refaz a conta com o seu volume antes de fechar.</p>
+          <p>São estimativas de dezembro de 2026 e valores da oferta especial de fim de ano. A equipe confirma a validade na proposta e refaz a conta com o seu volume antes de fechar. Depois da oferta, os valores podem ser reajustados.</p>
         </div>
         <table className="lp-table lp-costs">
           <thead>
