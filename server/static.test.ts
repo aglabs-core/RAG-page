@@ -31,6 +31,7 @@ test("HEAD usa o mesmo documento e status de GET sem enviar corpo", async (t) =>
     ["/terms", 200, "Termos gerados"],
     ["/terms/", 200, "Termos gerados"],
     ["/privacy", 200, "Aplicativo"],
+    ["/atendente-de-ia-para-clinicas", 200, "Aplicativo"],
     ["/app.css", 200, "html{}"],
     ["/rota-inexistente", 404, "Aplicativo"],
     ["/api/nada", 404, "Fora do site"],

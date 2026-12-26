@@ -1,0 +1,105 @@
+/* Páginas por segmento e de custos. Usam a base de home.css. */
+
+.lp-guide {
+  & .lp-guide-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding: 64px 56px;
+    border-radius: 36px;
+    background: var(--forest);
+    color: #fff;
+
+    & h1 + p { max-width: 520px; margin-top: 24px; font-size: 20px; line-height: 1.5; color: #d5e5de; }
+  }
+  & .lp-guide-chat {
+    display: grid;
+    gap: 10px;
+    padding: 22px;
+    border-radius: 28px;
+    background: #efe6d8;
+    color: var(--ink);
+
+    & .lp-bubble { max-width: 88%; }
+    & figcaption { margin-top: 4px; font-size: 14px; color: var(--ink-mute); }
+  }
+  & .lp-receipt {
+    padding: 30px 32px;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+
+    & dl { margin-top: 14px; }
+    & dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); }
+    & dd { flex: none; font-variant-numeric: tabular-nums; }
+    & .lp-receipt-total { border-top: 2px solid var(--ink); font-size: 21px; font-weight: 600; }
+    & figcaption { margin-top: 10px; font-size: 15px; color: var(--ink-mute); }
+  }
+
+  & .lp-guide-title { max-width: 760px; margin-bottom: 44px; }
+  & .lp-guide-intro {
+    & h2 + p { max-width: 440px; margin-top: 20px; font-size: 19px; color: #2b4438; }
+    & .lp-btn { margin-top: 28px; }
+  }
+
+  & .lp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    & th, & td { padding: 18px 24px 18px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    & thead th { padding-top: 0; border-top: 0; font-size: 15px; font-weight: 500; color: var(--ink-mute); }
+    & tbody th { font-weight: 600; }
+    & tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+  }
+  & .lp-tag { display: inline-block; padding: 4px 13px; border-radius: 16px; background: var(--mint); color: #0a3b2d; font-size: 15px; font-weight: 600; }
+  & .lp-tag-team { background: var(--violet-soft); color: var(--violet); }
+
+  & .lp-checklist {
+    & li { padding-block: 16px; border-top: 1px solid rgb(20 33 29 / 0.25); font-size: 18px; }
+    & li:last-child { border-bottom: 1px solid rgb(20 33 29 / 0.25); }
+  }
+  & .lp-care {
+    & > div { padding-top: 18px; border-top: 2px solid var(--ink); }
+    & h3 + p { margin-top: 10px; color: var(--ink-soft); }
+    & p + p { margin-top: 10px; }
+  }
+  & .lp-care-stack { display: grid; gap: 32px; }
+
+  & .lp-guide-plan {
+    & .lp-price { margin-block: 28px 10px; }
+    & > div:first-child > p:last-child { color: #c5d8d0; }
+    & > div:last-child > p { margin-bottom: 18px; font-size: 19px; }
+    & a:not(.lp-btn), & a:not(.lp-btn):hover { color: #fff; }
+    & .lp-btn { margin-top: 10px; }
+  }
+
+  & .lp-related {
+    & h2 { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
+    & ul { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 10px; }
+    & a { display: inline-block; padding-block: 10px; }
+  }
+
+  @media (min-width: 901px) {
+    & .lp-costs :is(th:first-child, td:nth-child(2)) { width: 25%; }
+  }
+
+  @media (max-width: 900px) {
+    & .lp-guide-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 22px 22px; border-radius: 28px; }
+    & .lp-guide-hero .lp-btn { width: 100%; }
+    & .lp-guide-chat { padding: 18px 14px; border-radius: 20px; }
+    & .lp-receipt { padding: 24px 20px; }
+    & .lp-guide-title { margin-bottom: 32px; }
+
+    /* Cada linha da tabela vira um bloco, sem rolagem lateral. */
+    & .lp-table, & .lp-table tbody, & .lp-table tr, & .lp-table tbody :is(th, td) { display: block; width: auto; }
+    & .lp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .lp-table tr { padding-block: 18px; border-top: 1px solid var(--line); }
+    & .lp-table tbody tr:last-child { border-bottom: 1px solid var(--line); }
+    & .lp-table tbody tr > :is(th, td), & .lp-table tbody tr:last-child > * { padding: 0; border: 0; }
+    & .lp-table td { margin-top: 6px; }
+    & .lp-routing td:last-child { margin-top: 10px; }
+    & .lp-related a { padding-block: 12px; }
+  }
+}

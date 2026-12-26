@@ -264,6 +264,10 @@ export function Footer() {
             sob medida.</p>
         </div>
         <nav aria-label="Rodapé">
+          <a href="/atendente-de-ia-para-clinicas">Para clínicas</a>
+          <a href="/atendente-de-ia-para-lojas">Para lojas</a>
+          <a href="/atendente-de-ia-para-contabilidade">Para contabilidade</a>
+          <a href="/quanto-custa-atendente-de-ia">Quanto custa</a>
           <a href="https://aglabs.ia.br">Site da AG LABS</a>
           <a href="https://aglabs.app.br/">App AGLabs</a>
           <a href="https://www.instagram.com/ag_labs/">Instagram</a>
