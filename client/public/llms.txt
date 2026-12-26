@@ -1,30 +1,34 @@
-# AG LABS
+# AG LABS: atendente de IA para WhatsApp
 
-> Agência de IA e automação em Rio Verde-GO. Criamos Agentes de IA, Atendentes para WhatsApp, sites de alta conversão, automações inteligentes e assistentes RAG treinados com os dados do negócio do cliente.
+> Atendente de IA que responde os clientes de uma empresa no WhatsApp 24 horas por dia, usando as informações que ela aprovou. O que não encontra na base, encaminha para a equipe. A AG LABS fica em Rio Verde, Goiás, e atende empresas de todo o Brasil de forma remota.
 
-A AG LABS ajuda empresas a tirar trabalho repetitivo da equipe com agentes de inteligência artificial que atendem 24 horas no site e no WhatsApp. Atende Rio Verde, todo o estado de Goiás e todo o Brasil (remotamente).
+- Página do produto: https://rag.aglabs.ia.br/
+- Site da empresa: https://aglabs.ia.br
+- WhatsApp: +55 64 99325-9857
+- Razão social: AG LABS INTELLIGENCE LTDA, CNPJ 69.251.515/0001-60
 
-- Site oficial da empresa: https://aglabs.ia.br
-- Esta página (produto RAG / Atendente IA): https://rag.aglabs.ia.br
-- Contato/WhatsApp: +55 64 99325-9857
+## Como funciona
 
-## Soluções
+1. A empresa envia o material: tabela de preços, contratos, planilhas, perguntas frequentes, site.
+2. A AG LABS monta e testa o atendente. Tom de voz, limites e a hora de chamar uma pessoa são combinados antes.
+3. O atendente entra no WhatsApp da empresa, responde em segundos, registra nome e contato e encaminha o que não encontra na base.
 
-- **Agentes de IA**: funcionários digitais 24/7 que entendem documentos, respondem clientes e automatizam processos. Integração com WhatsApp e aprendizado com a base do cliente.
-- **Atendente IA para WhatsApp**: Responde pelo WhatsApp 24 horas por dia nos canais contratados, com base nas informações aprovadas do negócio, registra contatos e encaminha casos para a equipe. Agendamento e follow-up não fazem parte do Start. No Pro e no Corporate, dependem do escopo validado. A integração com CRM externo é avaliada separadamente.
-- **Websites de alta conversão**: landing pages e sites otimizados para SEO e performance.
-- **Automações**: fluxos com n8n e Make que conectam ferramentas e tiram tarefas repetitivas da equipe.
-- **Sistemas & Apps**: plataformas escaláveis (React/Node) e aplicativos mobile (iOS/Android).
+## Planos
 
-## Assistente de IA com RAG (treinado com seus dados)
+- **Start**: R$ 147 por mês, sem taxa de implantação separada. Responde 24 horas, tira as dúvidas frequentes e registra nome e contato.
+- **Pro**: R$ 297 por mês, com implantação de R$ 197. Tudo do Start, respostas pela documentação do negócio, follow-up com regras, limites e critérios de parada, e relatório mensal de atendimentos e leads.
+- **Corporate**: a partir de R$ 597 por mês, com implantação a partir de R$ 397. Agente com a personalidade da marca, integrações conforme o escopo (agenda, CRM, APIs e MCPs), canais adicionais avaliados e ações críticas com aprovação humana.
 
-Diferente de um ChatGPT genérico, o assistente lê os documentos do cliente (PDFs, planilhas, contratos, site), aprende o conteúdo e responde com base nas informações do negócio, citando a fonte. Quando não encontra a resposta na base, encaminha para a equipe em vez de inventar. Documentos novos adicionados entram na base.
+Agendamento e outras integrações são do Corporate. Escopo, prazo, cobrança e cancelamento são confirmados antes do pagamento.
 
-Como funciona em 3 passos:
-1. Conecte seus dados (PDFs, planilhas, contratos, site).
-2. A IA processa e aprende sobre o negócio.
-3. O assistente responde em segundos, citando a fonte, e encaminha para a equipe o que não encontra na base.
+## Custos à parte e prazo
 
-## Segmentos atendidos
+- O uso da inteligência artificial é pago pelo cliente direto ao provedor. A API oficial do WhatsApp tem tarifa da Meta por mensagem depois da franquia mensal. A AG LABS não cobra por conversa.
+- Prazo estimado: cerca de 12 dias úteis, contados do pagamento da implantação e do recebimento de materiais e acessos. Com a API oficial, a análise da Meta leva em torno de 20 dias e depende só dela.
+- Funciona com a API oficial do WhatsApp ou por QR code.
 
-Salões e barbearias, clínicas e consultórios, lojas e e-commerces, restaurantes e delivery, academias e personais, e qualquer negócio local que queira escalar o atendimento sem escalar a equipe.
+## Outros serviços da AG LABS
+
+Sites, automações e sistemas sob medida: https://aglabs.ia.br
+
+WhatsApp é uma marca da Meta. A AG LABS é uma empresa independente, sem vínculo com o WhatsApp ou a Meta.

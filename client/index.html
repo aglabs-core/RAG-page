@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
     
     <!-- SEO Meta Tags -->
-    <title>AG LABS - Agência de IA e Automação em Rio Verde | Agentes de IA, Atendente para WhatsApp e Automações</title>
-    <meta name="description" content="AG LABS: agência de IA em Rio Verde-GO. Agentes de IA e Atendente para WhatsApp, sites de alta conversão, automações e RAG treinado com os dados do seu negócio." />
-    <meta name="keywords" content="IA, Inteligência Artificial, Automação, Agentes de IA, Atendente IA, WhatsApp, Websites, Rio Verde, Goiás, Chatbot, RAG, n8n, Make" />
+    <title>Atendente de IA para WhatsApp | AG LABS</title>
+    <meta name="description" content="Atendente de IA que responde seus clientes no WhatsApp 24 horas por dia. De Rio Verde (GO) para empresas de todo o Brasil. Planos a partir de R$ 147 por mês." />
     <meta name="author" content="AG LABS" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://rag.aglabs.ia.br" />
@@ -22,22 +21,22 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rag.aglabs.ia.br" />
-    <meta property="og:title" content="AG LABS - Agência de IA e Automação em Rio Verde" />
-    <meta property="og:description" content="Agentes de IA, Atendente para WhatsApp, sites de alta conversão e automações inteligentes treinadas com os dados do seu negócio." />
+    <meta property="og:title" content="Atendente de IA para WhatsApp | AG LABS" />
+    <meta property="og:description" content="Atendente de IA que responde seus clientes no WhatsApp 24 horas por dia. De Rio Verde (GO) para empresas de todo o Brasil. Planos a partir de R$ 147 por mês." />
     <meta property="og:image" content="https://rag.aglabs.ia.br/opengraph.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="593" />
-    <meta property="og:image:alt" content="AG LABS - Agência de IA e Automação" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Loja fechada à noite com o atendente de IA respondendo no WhatsApp" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="AG LABS" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AG LABS - Agência de IA e Automação em Rio Verde" />
-    <meta name="twitter:description" content="Agentes de IA, Atendente para WhatsApp, sites de alta conversão e automações inteligentes treinadas com os dados do seu negócio." />
+    <meta name="twitter:title" content="Atendente de IA para WhatsApp | AG LABS" />
+    <meta name="twitter:description" content="Atendente de IA que responde seus clientes no WhatsApp 24 horas por dia. De Rio Verde (GO) para empresas de todo o Brasil. Planos a partir de R$ 147 por mês." />
     <meta name="twitter:image" content="https://rag.aglabs.ia.br/opengraph.jpg" />
-    <meta name="twitter:image:alt" content="AG LABS - Agência de IA e Automação" />
+    <meta name="twitter:image:alt" content="Loja fechada à noite com o atendente de IA respondendo no WhatsApp" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -76,24 +75,31 @@
       #root { min-height: 100vh; }
       /* Prevent FOUC */
       .dark { color-scheme: dark; }
+      /* A home é clara; as outras páginas seguem no tema escuro. */
+      html:has(.lp) { background: #fcf5eb; color-scheme: light; }
+      html:has(.lp) body { background: #fcf5eb; }
     </style>
 
     <!-- Structured Data (Schema.org JSON-LD) - helps Google and AI engines (GPT, Claude, Gemini) understand the business -->
+    <!-- Página, planos e dúvidas entram só na home, a partir de components/home/structured-data.ts -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["Organization", "ProfessionalService"],
+          "@type": [
+            "Organization",
+            "ProfessionalService"
+          ],
           "@id": "https://rag.aglabs.ia.br/#organization",
           "name": "AG LABS",
           "alternateName": "AG LABS - Agência de IA",
           "url": "https://aglabs.ia.br",
           "logo": "https://rag.aglabs.ia.br/favicon.png",
           "image": "https://rag.aglabs.ia.br/opengraph.jpg",
-          "description": "Agência de IA e automação em Rio Verde-GO. Criamos Agentes de IA, Atendentes para WhatsApp, sites de alta conversão, automações e assistentes RAG treinados com os dados do seu negócio.",
+          "description": "Agência de IA em Rio Verde, Goiás, que atende empresas de todo o Brasil. Cria atendentes de IA para WhatsApp, sites, automações e sistemas sob medida.",
           "slogan": "Tecnologia que transforma resultados",
-          "priceRange": "$$",
+          "priceRange": "A partir de R$ 147 por mês",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Rio Verde",
@@ -103,19 +109,21 @@
           "geo": {
             "@type": "GeoCoordinates",
             "latitude": -17.7976,
-            "longitude": -50.9230
-          },
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "00:00",
-            "closes": "23:59",
-            "description": "Atendimento 24 horas por dia, 7 dias por semana, com Agentes de IA."
+            "longitude": -50.923
           },
           "areaServed": [
-            { "@type": "City", "name": "Rio Verde" },
-            { "@type": "State", "name": "Goiás" },
-            { "@type": "Country", "name": "Brasil" }
+            {
+              "@type": "City",
+              "name": "Rio Verde"
+            },
+            {
+              "@type": "State",
+              "name": "Goiás"
+            },
+            {
+              "@type": "Country",
+              "name": "Brasil"
+            }
           ],
           "knowsAbout": [
             "Inteligência Artificial",
@@ -131,102 +139,28 @@
             "telephone": "+5564993259857",
             "contactType": "sales",
             "areaServed": "BR",
-            "availableLanguage": ["Portuguese"]
+            "availableLanguage": [
+              "Portuguese"
+            ]
           },
           "sameAs": [
             "https://www.facebook.com/profile.php?id=61573483665476",
             "https://www.instagram.com/ag_labs",
             "https://x.com/aglabsrv",
             "https://www.linkedin.com/company/ag-labs"
-          ]
+          ],
+          "legalName": "AG LABS INTELLIGENCE LTDA",
+          "taxID": "69.251.515/0001-60"
         },
         {
           "@type": "WebSite",
           "@id": "https://rag.aglabs.ia.br/#website",
           "url": "https://rag.aglabs.ia.br",
-          "name": "AG LABS - Agentes de IA, Atendente para WhatsApp e Automações",
+          "name": "AG LABS",
           "inLanguage": "pt-BR",
-          "publisher": { "@id": "https://rag.aglabs.ia.br/#organization" }
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://rag.aglabs.ia.br/#webpage",
-          "url": "https://rag.aglabs.ia.br",
-          "name": "AG LABS - Agência de IA e Automação em Rio Verde",
-          "isPartOf": { "@id": "https://rag.aglabs.ia.br/#website" },
-          "about": { "@id": "https://rag.aglabs.ia.br/#organization" },
-          "inLanguage": "pt-BR",
-          "primaryImageOfPage": "https://rag.aglabs.ia.br/opengraph.jpg"
-        },
-        {
-          "@type": "Service",
-          "name": "Atendente IA para WhatsApp",
-          "serviceType": "Atendente virtual com IA para WhatsApp",
-          "provider": { "@id": "https://rag.aglabs.ia.br/#organization" },
-          "areaServed": { "@type": "Country", "name": "Brasil" },
-          "description": "Responde pelo WhatsApp 24 horas por dia nos canais contratados, com base nas informações aprovadas do negócio, registra contatos e encaminha casos para a equipe. Agendamento e follow-up não fazem parte do Start. No Pro e no Corporate, dependem do escopo validado. A integração com CRM externo é avaliada separadamente."
-        },
-        {
-          "@type": "Service",
-          "name": "Agente de IA com RAG (treinado com seus dados)",
-          "serviceType": "Assistente de IA e RAG",
-          "provider": { "@id": "https://rag.aglabs.ia.br/#organization" },
-          "areaServed": { "@type": "Country", "name": "Brasil" },
-          "description": "Assistente inteligente que lê seus documentos (PDFs, planilhas, contratos, site) e responde com base nas informações do seu negócio, citando a fonte. Quando não encontra a resposta na base, encaminha para a sua equipe em vez de inventar."
-        },
-        {
-          "@type": "Service",
-          "name": "Websites de Alta Conversão",
-          "serviceType": "Criação de sites e landing pages",
-          "provider": { "@id": "https://rag.aglabs.ia.br/#organization" },
-          "areaServed": { "@type": "Country", "name": "Brasil" },
-          "description": "Landing pages e sites otimizados para SEO e performance, focados em transformar visitantes em clientes."
-        },
-        {
-          "@type": "Service",
-          "name": "Automações Inteligentes",
-          "serviceType": "Automação de processos (n8n e Make)",
-          "provider": { "@id": "https://rag.aglabs.ia.br/#organization" },
-          "areaServed": { "@type": "Country", "name": "Brasil" },
-          "description": "Fluxos automatizados que conectam suas ferramentas e tiram as tarefas repetitivas da sua equipe."
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://rag.aglabs.ia.br/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "O que a AG LABS faz?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A AG LABS é uma agência de IA e automação em Rio Verde-GO. Desenvolvemos Agentes de IA, Atendentes para WhatsApp, sites de alta conversão, automações (n8n e Make) e sistemas sob medida."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "O que é o Atendente IA da AG LABS?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Responde pelo WhatsApp 24 horas por dia nos canais contratados, com base nas informações aprovadas do negócio, registra contatos e encaminha casos para a equipe. Agendamento e follow-up não fazem parte do Start. No Pro e no Corporate, dependem do escopo validado. A integração com CRM externo é avaliada separadamente."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Como funciona o assistente de IA treinado com os dados do meu negócio (RAG)?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Você conecta seus documentos (PDFs, planilhas, contratos, site). A IA organiza o conteúdo e passa a responder em segundos com base nas informações do seu negócio, citando a fonte. Diferente de um ChatGPT genérico, não inventa resposta: quando não encontra na base, encaminha para a sua equipe. Cada documento novo que você adiciona entra na base."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "A AG LABS atende minha cidade?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Atendemos clientes em Rio Verde, em todo o estado de Goiás e em todo o Brasil, de forma remota."
-              }
-            }
-          ]
+          "publisher": {
+            "@id": "https://rag.aglabs.ia.br/#organization"
+          }
         }
       ]
     }
@@ -235,55 +169,12 @@
   <body class="bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
     <div id="root"></div>
 
-    <!-- Conteúdo de fallback para crawlers/IA que não executam JavaScript (GPTBot, ClaudeBot, PerplexityBot, etc.) -->
+    <!-- Só para as rotas que dependem de JavaScript; a home e a privacidade já saem prontas do build. -->
     <noscript>
-      <main>
-        <h1>AG LABS — Agência de IA e Automação em Rio Verde-GO</h1>
-        <p>
-          A AG LABS cria Agentes de IA, Atendentes para WhatsApp, sites de alta
-          conversão, automações inteligentes e sistemas sob medida. Agentes de
-          inteligência artificial treinados com os dados do seu negócio, que
-          atendem 24 horas no site e no WhatsApp.
-        </p>
-
-        <h2>Nossas soluções</h2>
-        <ul>
-          <li>
-            <strong>Agentes de IA:</strong> funcionários digitais 24/7 que
-            entendem seus documentos, respondem clientes e automatizam processos.
-          </li>
-          <li>
-            <strong>Atendente IA para WhatsApp:</strong> Responde pelo WhatsApp 24 horas por dia nos canais contratados, com base nas informações aprovadas do negócio, registra contatos e encaminha casos para a equipe. Agendamento e follow-up não fazem parte do Start. No Pro e no Corporate, dependem do escopo validado. A integração com CRM externo é avaliada separadamente.
-          </li>
-          <li>
-            <strong>Websites de alta conversão:</strong> landing pages e sites
-            otimizados para SEO e performance.
-          </li>
-          <li>
-            <strong>Automações:</strong> fluxos com n8n e Make que conectam suas
-            ferramentas e tiram as tarefas repetitivas da sua equipe.
-          </li>
-          <li>
-            <strong>Sistemas & Apps:</strong> plataformas escaláveis e
-            aplicativos mobile.
-          </li>
-        </ul>
-
-        <h2>Assistente de IA treinado com seus dados (RAG)</h2>
-        <p>
-          Diferente de um ChatGPT genérico, nosso assistente lê seus documentos
-          (PDFs, planilhas, contratos, site) e responde com informações reais do
-          seu negócio, citando a fonte. Quando não encontra a resposta na base,
-          encaminha para a sua equipe em vez de inventar.
-        </p>
-
-        <h2>Atendimento</h2>
-        <p>
-          Atendemos Rio Verde, todo o estado de Goiás e todo o Brasil.
-          Fale com a AG LABS pelo WhatsApp: +55 64 99325-9857.
-          Site oficial: <a href="https://aglabs.ia.br">aglabs.ia.br</a>.
-        </p>
-      </main>
+      <p>
+        Esta página precisa de JavaScript. Conheça o <a href="/">atendente de IA para WhatsApp da AG LABS</a>
+        ou fale com a gente pelo WhatsApp: +55 64 99325-9857.
+      </p>
     </noscript>
 
     <script type="module" src="/src/main.tsx"></script>

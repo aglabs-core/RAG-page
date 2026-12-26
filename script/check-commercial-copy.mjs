@@ -20,6 +20,8 @@ try {
     const text=await page.locator('#planos').innerText();
     for (const expected of ['Start','Pro','Corporate','147','297','597','a partir de','Antes do pagamento','critérios de parada']) assert(text.includes(expected),expected);
     for (const forbidden of ['Tudo do Pro','até o fechamento','cancelados a qualquer momento']) assert(!text.includes(forbidden),forbidden);
+    // Agenda é integração do Corporate; o Pro responde pela documentação do cliente.
+    assert(!/agend/i.test(await page.locator('#planos article').nth(1).innerText()),'agenda no Pro');
     const links=await page.locator('#planos a').evaluateAll(es=>es.map(e=>e.href));
     assert.equal(links.length,3);
     for(const [i,name] of ['Start','Pro','Corporate'].entries()) assert.equal(decodeURIComponent(links[i]),`https://wa.me/5564993259857?text=Olá! Tenho interesse no plano ${name} do Atendente IA.`);
