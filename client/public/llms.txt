@@ -2,11 +2,11 @@
 
 > Atendente de IA que responde os clientes de uma empresa no WhatsApp 24 horas por dia, usando as informações que ela aprovou. O que não encontra na base, encaminha para a equipe. A AG LABS fica em Rio Verde, Goiás, e atende empresas de todo o Brasil de forma remota.
 
-- Página do produto: https://rag.aglabs.ia.br/
-- Para clínicas e consultórios: https://rag.aglabs.ia.br/atendente-de-ia-para-clinicas
-- Para lojas: https://rag.aglabs.ia.br/atendente-de-ia-para-lojas
-- Para escritórios de contabilidade: https://rag.aglabs.ia.br/atendente-de-ia-para-contabilidade
-- Quanto custa: https://rag.aglabs.ia.br/quanto-custa-atendente-de-ia
+- Página do produto: https://aglabs.ia.br/atendente-de-ia
+- Para clínicas e consultórios: https://aglabs.ia.br/atendente-de-ia/clinicas
+- Para lojas: https://aglabs.ia.br/atendente-de-ia/lojas
+- Para escritórios de contabilidade: https://aglabs.ia.br/atendente-de-ia/contabilidade
+- Quanto custa: https://aglabs.ia.br/atendente-de-ia/quanto-custa
 - Site da empresa: https://aglabs.ia.br
 - WhatsApp: +55 64 99325-9857
 - Razão social: AG LABS INTELLIGENCE LTDA, CNPJ 69.251.515/0001-60

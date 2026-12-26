@@ -15,6 +15,18 @@ import { GUIDE_PATHS } from "../client/src/components/guides/paths";
 // do App na bio ficou apontando para /app deste host sem ninguém notar.
 const CLIENT_ROUTES = new Set<string>(["/", "/app", "/aglabs", "/terms", "/privacy", ...GUIDE_PATHS]);
 
+// O Atendente de IA mudou para o site institucional. Cada endereço leva à
+// página equivalente. /terms e /privacy continuam aqui: a política cobre o
+// atendimento por WhatsApp e pode estar cadastrada em outros serviços.
+const NEW_HOME = "https://aglabs.ia.br/atendente-de-ia";
+const MOVED = new Map([
+  ["/", NEW_HOME],
+  ["/atendente-de-ia-para-clinicas", `${NEW_HOME}/clinicas`],
+  ["/atendente-de-ia-para-lojas", `${NEW_HOME}/lojas`],
+  ["/atendente-de-ia-para-contabilidade", `${NEW_HOME}/contabilidade`],
+  ["/quanto-custa-atendente-de-ia", `${NEW_HOME}/quanto-custa`],
+]);
+
 export function serveStatic(app: Express, publicRoot?: string) {
   // Try a few candidate locations for the built client files. Depending on
   // how the project is built and deployed, __dirname may differ from
@@ -33,6 +45,16 @@ export function serveStatic(app: Express, publicRoot?: string) {
   }
 
   console.log(`serving static files from ${distPath}`);
+
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const target = MOVED.get(req.path.replace(/\/+$/, "") || "/");
+    if (!target) return next();
+    // Mantém os parâmetros de campanha. O cache curto permite voltar atrás.
+    const query = req.originalUrl.indexOf("?");
+    res.set("Cache-Control", "public, max-age=3600");
+    res.redirect(301, query < 0 ? target : target + req.originalUrl.slice(query));
+  });
 
   // Serve static assets but do not automatically serve index.html for every
   // request — we only want to handle non-API GET and HEAD requests so
