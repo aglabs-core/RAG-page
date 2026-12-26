@@ -1,19 +1,27 @@
 import { faq, plans } from "./content";
 import { DemoChat } from "./DemoChat";
+import { MobileMenu } from "./MobileMenu";
 import { Bubble, ButtonLink, Logo, Maia, WhatsAppLink } from "./parts";
 import { ShopScene } from "./ShopScene";
 
+export const navLinks = [
+  { label: "Demonstração", href: "#demo" },
+  { label: "Como funciona", href: "#como" },
+  { label: "Planos", href: "#planos" },
+  { label: "Dúvidas", href: "#duvidas" },
+];
+
 export function Header() {
   return (
-    <header className="lp-wrap lp-header">
-      <a href="#topo" className="lp-logo" aria-label="AG LABS, início"><Logo /></a>
-      <nav aria-label="Principal">
-        <a href="#demo">Demonstração</a>
-        <a href="#como">Como funciona</a>
-        <a href="#planos">Planos</a>
-        <a href="#duvidas">Dúvidas</a>
-      </nav>
-      <WhatsAppLink message="Oi, Maia!" className="lp-btn-small">Falar com a Maia</WhatsAppLink>
+    <header className="lp-header">
+      <div className="lp-wrap">
+        <a href="#topo" className="lp-logo" aria-label="AG LABS, início"><Logo /></a>
+        <nav aria-label="Principal">
+          {navLinks.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
+        </nav>
+        <WhatsAppLink message="Oi, Maia!" className="lp-btn-small">Falar com a Maia</WhatsAppLink>
+        <MobileMenu links={navLinks} />
+      </div>
     </header>
   );
 }
@@ -204,8 +212,8 @@ export function Plans() {
 export function Faq() {
   return (
     <section id="duvidas" className="lp-wrap lp-columns lp-faq">
-      <div>
-        <h2>O que todo dono quer saber antes</h2>
+      <h2>O que todo dono quer saber antes</h2>
+      <div className="lp-faq-ask">
         <div className="lp-bubble lp-bubble-maia">
           Não achou a sua? Pergunte para mim. Sou a Maia e atendo o WhatsApp da AG LABS.
         </div>

@@ -205,7 +205,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             ref={chatRef}
-            className="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[420px] h-[85vh] sm:h-[600px] sm:max-h-[80vh] bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl shadow-purple-500/10 z-101 flex flex-col overflow-hidden"
+            className="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[420px] h-[85dvh] sm:h-[600px] sm:max-h-[80vh] bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl shadow-purple-500/10 z-101 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 sm:px-5 py-4 border-b border-white/10 bg-linear-to-r from-purple-500/10 to-cyan-500/10">
@@ -315,7 +315,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                   aria-label="Mensagem para o assistente"
                   placeholder="Digite sua mensagem..."
                   disabled={isLoading}
-                  className="min-w-0 flex-1 bg-white/5 border border-white/10 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all disabled:opacity-50"
+                  className="min-w-0 flex-1 bg-white/5 border border-white/10 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-base sm:text-sm text-white placeholder-white/30 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all disabled:opacity-50"
                 />
                 <button
                   onClick={sendMessage}
