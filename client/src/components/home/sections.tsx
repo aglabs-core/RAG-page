@@ -11,16 +11,21 @@ export const navLinks = [
   { label: "Dúvidas", href: "#duvidas" },
 ];
 
-export function Header() {
+interface HeaderProps {
+  links?: typeof navLinks;
+  logoHref?: string;
+}
+
+export function Header({ links = navLinks, logoHref = "#topo" }: HeaderProps) {
   return (
     <header className="lp-header">
       <div className="lp-wrap">
-        <a href="#topo" className="lp-logo" aria-label="AG LABS, início"><Logo /></a>
+        <a href={logoHref} className="lp-logo" aria-label="AG LABS, início"><Logo /></a>
         <nav aria-label="Principal">
-          {navLinks.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
+          {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <WhatsAppLink message="Oi, Maia!" className="lp-btn-small">Falar com a Maia</WhatsAppLink>
-        <MobileMenu links={navLinks} />
+        <MobileMenu links={links} />
       </div>
     </header>
   );

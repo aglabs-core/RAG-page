@@ -86,8 +86,7 @@
   }
 
   @media (max-width: 900px) {
-    & .lp-guide-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 22px 22px; border-radius: 28px; }
-    & .lp-guide-hero .lp-btn { width: 100%; }
+    & .lp-guide-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 20px 20px; border-radius: 28px; }
     & .lp-guide-chat { padding: 18px 14px; border-radius: 20px; }
     & .lp-receipt { padding: 24px 20px; }
     & .lp-guide-title { margin-bottom: 32px; }

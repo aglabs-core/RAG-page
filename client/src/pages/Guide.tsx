@@ -1,8 +1,8 @@
 import { useSeo } from "@/hooks/use-seo";
 import ChatButton from "@/components/home/ChatButton";
 import { plans, type Plan } from "@/components/home/content";
-import { Bubble, ButtonLink, Logo, WhatsAppLink } from "@/components/home/parts";
-import { Footer } from "@/components/home/sections";
+import { Bubble, ButtonLink, WhatsAppLink } from "@/components/home/parts";
+import { Footer, Header, navLinks } from "@/components/home/sections";
 import { guides, usageCosts, type Guide, type SegmentGuide } from "@/components/guides/content";
 import type { GuidePath } from "@/components/guides/paths";
 
@@ -12,6 +12,9 @@ const brl = (value: number, digits = 0) =>
 const keepPrice = (text: string) => text.replace(/R\$ /g, "R$\u00a0");
 const findPlan = (name: Plan["name"]) => plans.find((plan) => plan.name === name)!;
 
+/** O menu leva às seções da home, menos as dúvidas, que cada página tem as suas. */
+const guideLinks = navLinks.map((link) => (link.href === "#duvidas" ? link : { ...link, href: `/${link.href}` }));
+
 // Como a home, estas páginas saem prontas do build e o React só as hidrata:
 // nada aqui pode depender de window durante o render.
 export default function GuidePage({ path }: { path: GuidePath }) {
@@ -20,7 +23,7 @@ export default function GuidePage({ path }: { path: GuidePath }) {
 
   return (
     <div className="lp lp-guide">
-      <GuideHeader />
+      <Header links={guideLinks} logoHref="/" />
       <main>
         <GuideHero guide={guide} />
         {guide.kind === "segment" ? <SegmentSections guide={guide} /> : <CostSections />}
@@ -30,21 +33,6 @@ export default function GuidePage({ path }: { path: GuidePath }) {
       <Footer />
       <ChatButton />
     </div>
-  );
-}
-
-function GuideHeader() {
-  return (
-    <header className="lp-wrap lp-header">
-      <a href="/" className="lp-logo" aria-label="AG LABS, página inicial"><Logo /></a>
-      <nav aria-label="Principal">
-        <a href="/#demo">Demonstração</a>
-        <a href="/#como">Como funciona</a>
-        <a href="/#planos">Planos</a>
-        <a href="#duvidas">Dúvidas</a>
-      </nav>
-      <WhatsAppLink message="Oi, Maia!" className="lp-btn-small">Falar com a Maia</WhatsAppLink>
-    </header>
   );
 }
 
