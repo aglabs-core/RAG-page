@@ -89,7 +89,7 @@ async function buildAll() {
   });
 }
 
-// Gera o topo da home e a política completa sem depender do Chromium.
+// Gera a home e a política completas sem depender do Chromium.
 async function buildStaticPages() {
   const ssrDir = join(process.cwd(), "dist", "ssr");
   const result = await viteBuild({
@@ -115,9 +115,9 @@ async function buildStaticPages() {
   const { renderHomeShell, renderPrivacyShell } = await import(
     pathToFileURL(join(ssrDir, entry.fileName)).href
   );
-  const shell: string = renderHomeShell();
-  if (!shell.includes("<h1")) {
-    throw new Error("home shell sem <h1>: o hero não foi renderizado");
+  const home: { content: string; structuredData: string } = renderHomeShell();
+  for (const trecho of ["<h1", 'id="planos"', 'id="duvidas"']) {
+    if (!home.content.includes(trecho)) throw new Error(`home gerada sem ${trecho}`);
   }
 
   const publicDir = join(process.cwd(), "dist", "public");
@@ -128,7 +128,14 @@ async function buildStaticPages() {
   }
   await writeFile(
     join(publicDir, "home.html"),
-    index.replace(root, () => `<div id="root" data-home-shell="1">${shell}</div>`),
+    index
+      // Inter e Outfit são das páginas escuras; a home usa a Figtree local.
+      .replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, "")
+      .replace(/<noscript>[\s\S]*?<\/noscript>/, "")
+      .replace("</head>", () =>
+        '<link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-latin.woff2" crossorigin />' +
+        `<script type="application/ld+json">${home.structuredData}</script></head>`)
+      .replace(root, () => `<div id="root" data-home-shell="1">${home.content}</div>`),
     "utf-8",
   );
 

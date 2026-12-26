@@ -1,27 +1,23 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import { ChatbotProvider } from "@/components/ChatbotContext";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import { homeStructuredData } from "@/components/home/structured-data";
+import App from "@/App";
+import Home from "@/pages/Home";
 import { PrivacyPage, privacySeo } from "@/pages/Privacy";
 
-// Topo da home gerado no build: o HTML de "/" já chega com o cabeçalho e o hero,
-// e o React substitui este conteúdo ao montar. Espelha o invólucro de
-// pages/Home.tsx para o layout não pular na troca.
-export function renderHomeShell(): string {
-  return renderToStaticMarkup(
-    <Router ssrPath="/">
-      <ChatbotProvider>
-        <div className="min-h-screen bg-black text-foreground overflow-x-hidden selection:bg-purple-500/30 relative">
-          <div className="bg-noise" />
-          <Navbar />
-          <main>
-            <Hero />
-          </main>
-        </div>
-      </ChatbotProvider>
-    </Router>,
-  );
+// Home completa gerada no build: quem não executa JavaScript (GPTBot, ClaudeBot,
+// PerplexityBot...) lê planos e dúvidas, e o React hidrata este mesmo HTML.
+export function renderHomeShell() {
+  return {
+    content: renderToString(
+      <Router ssrPath="/">
+        <App home={Home} />
+      </Router>,
+    ),
+    // "<" escapado para nenhum texto conseguir fechar a tag <script>.
+    structuredData: JSON.stringify(homeStructuredData()).replace(/</g, "\\u003c"),
+  };
 }
 
 export function renderPrivacyShell() {

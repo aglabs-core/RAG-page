@@ -1,4 +1,4 @@
-import { Suspense, lazy, memo } from "react";
+import { Suspense, lazy, memo, type ComponentType } from "react";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
@@ -8,7 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ChatbotProvider } from "@/components/ChatbotContext";
 
 // Lazy load pages for code splitting
-const Home = lazy(() => import("@/pages/Home"));
+const LazyHome = lazy(() => import("@/pages/Home"));
 const AppRedirect = lazy(() => import("@/pages/AppRedirect"));
 const Terms = lazy(() => import("@/pages/Terms"));
 const Privacy = lazy(() => import("@/pages/Privacy"));
@@ -16,10 +16,6 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 
 // Simple page loading fallback
 const PageLoader = memo(() => {
-  // Na home, enquanto a página carrega, repete o topo que já veio no HTML.
-  if (window.__homeShell && window.location.pathname === "/") {
-    return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: window.__homeShell }} />;
-  }
   return (
     <div className="min-h-screen bg-black flex items-center justify-center">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500" />
@@ -28,11 +24,16 @@ const PageLoader = memo(() => {
 });
 PageLoader.displayName = "PageLoader";
 
-function Router() {
+interface AppProps {
+  /** Home já carregada: usada no HTML gerado no build e na hidratação dele. */
+  home?: ComponentType;
+}
+
+function Router({ home: Home = LazyHome }: AppProps) {
   return (
     <Suspense fallback={<PageLoader />}>
       <Switch>
-        <Route path="/" component={Home} />
+        <Route path="/"><Home /></Route>
         <Route path="/app" component={AppRedirect} />
         <Route path="/aglabs" component={AppRedirect} />
         <Route path="/terms" component={Terms} />
@@ -43,14 +44,14 @@ function Router() {
   );
 }
 
-function App() {
+function App({ home }: AppProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ChatbotProvider>
           <ErrorBoundary>
             <Toaster />
-            <Router />
+            <Router home={home} />
           </ErrorBoundary>
         </ChatbotProvider>
       </TooltipProvider>

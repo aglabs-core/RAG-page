@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 
 // Define nav links outside component to avoid recreation
 const navLinks = [
-  { name: "Serviços", href: "#services" },
-  { name: "RAG", href: "#rag" },
+  { name: "Como funciona", href: "#como" },
+  { name: "Planos", href: "#planos" },
   { name: "App AGLabs", href: "https://aglabs.app.br/", isExternal: true },
 ] as const;
 
